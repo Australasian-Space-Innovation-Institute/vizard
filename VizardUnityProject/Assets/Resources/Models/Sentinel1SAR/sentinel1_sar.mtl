@@ -10,6 +10,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
 
 newmtl Material
 Ns 250.000000
@@ -20,16 +21,18 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
+map_Kd s1_plain_white.png
 
 newmtl Rsat-AntennaBottom
 Ns 0.000000
 Ka 1.000000 1.000000 1.000000
-Kd 0.736209 0.736209 0.736209
+Kd 1.000000 1.000000 1.000000
 Ks 0.000000 0.000000 0.000000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_sar_tile.png
 
 newmtl Rsat-AntennaGuyLines
 Ns 49.999985
@@ -40,6 +43,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
 
 newmtl Rsat-AntennaTop
 Ns 0.000000
@@ -50,16 +54,18 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_mli_silver.png
 
 newmtl Rsat-MainBody-DetailPanels
 Ns 49.999985
 Ka 1.000000 1.000000 1.000000
-Kd 0.559047 0.559047 0.559047
+Kd 1.000000 1.000000 1.000000
 Ks 0.000000 0.000000 0.000000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_radiator_white.png
 
 newmtl Rsat-MainBody-Generic
 Ns 0.000000
@@ -70,6 +76,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
 
 newmtl Rsat-MainBody-x
 Ns 0.000000
@@ -80,6 +87,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_mli_gold.png
 
 newmtl Rsat-MainBody-y
 Ns 0.000000
@@ -90,6 +98,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_mli_gold.png
 
 newmtl Rsat-MainBody-z
 Ns 0.000000
@@ -100,6 +109,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_mli_gold.png
 
 newmtl Rsat-MainBodyTopBlock
 Ns 0.000000
@@ -110,6 +120,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
 
 newmtl Rsat-SolarpanelRails
 Ns 0.000000
@@ -120,26 +131,29 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
 
 newmtl Rsat-Solarpanels1
 Ns 0.000000
 Ka 1.000000 1.000000 1.000000
-Kd 0.062991 0.220469 0.763768
+Kd 1.000000 1.000000 1.000000
 Ks 0.000000 0.000000 0.000000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_solar_cells.png
 
 newmtl Rsat-Solarpanels2
 Ns 49.999985
 Ka 1.000000 1.000000 1.000000
-Kd 0.062991 0.220469 0.763768
+Kd 1.000000 1.000000 1.000000
 Ks 0.000000 0.000000 0.000000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_solar_cells.png
 
 newmtl Rsat-SolarpanelsBlocks
 Ns 0.000000
@@ -150,6 +164,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
 
 newmtl Rsat-SolarpanelsEdges
 Ns 0.000000
@@ -160,6 +175,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
 
 newmtl Rsat-SolarpanelsHinges
 Ns 0.000000
@@ -170,3 +186,26 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
+map_Kd s1_plain_white.png
+
+newmtl Rsat-SolarpanelsBack
+Ns 20.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.100000 0.100000 0.100000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd s1_solar_back.png
+
+newmtl Rsat-AntennaSeam
+Ns 20.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.300000 0.300000 0.320000
+Ks 0.100000 0.100000 0.100000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd s1_plain_white.png
