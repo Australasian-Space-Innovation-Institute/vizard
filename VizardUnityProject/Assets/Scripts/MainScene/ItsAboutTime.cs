@@ -89,6 +89,26 @@ public class ItsAboutTime : MonoBehaviour
     void LateUpdate()
     {
         FitPlaybackSpeedText();
+        UpdateRealTimeLabel();
+    }
+
+    // SCARLET demo: "REAL TIME" only while playback really runs at 1x; stock Vizard
+    // showed it whenever it played. Checked every frame, since the app can change
+    // the simulation's speed mid-run (PLAYBACK_RATE) and the speed buttons a replay's.
+    private void UpdateRealTimeLabel()
+    {
+        if (realTimeLabel == null)
+        {
+            return;
+        }
+        bool show = !MessageList.PlaybackPaused && (LiveSmoothing.Active
+            ? LiveSmoothing.IsRealTime(playbackControlMultiplier)
+            : runInRealTimeMode && Mathf.Approximately(playbackControlMultiplier, 1f));
+        if (realTimeLabel.activeSelf != show)
+        {
+            realTimeLabel.SetActive(show);
+            VizardCommandLog.Log("real_time_label", show ? "shown=yes" : "shown=no");
+        }
     }
 
     private void FitPlaybackSpeedText()
@@ -345,7 +365,7 @@ public class ItsAboutTime : MonoBehaviour
         playPauseButton.targetGraphic = pauseImage;
         ResetSystemAndSimStartTimes();
         MessageList.PlaybackPaused = false;
-        realTimeLabel.SetActive(true);
+        UpdateRealTimeLabel();
         UpdateDataRateDisplay();
     }
 
@@ -355,7 +375,7 @@ public class ItsAboutTime : MonoBehaviour
         pauseImage.transform.gameObject.SetActive(false);
         playPauseButton.targetGraphic = playImage;
         MessageList.PlaybackPaused = true;
-        realTimeLabel.SetActive(false);
+        UpdateRealTimeLabel();
         UpdateDataRateDisplay();
     }
 

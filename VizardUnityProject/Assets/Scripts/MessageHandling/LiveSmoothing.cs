@@ -184,17 +184,53 @@ public static class LiveSmoothing
         }
         if (MessageList.FollowLive)
         {
-            bool streamIdle = lastLatest >= 0 && Time.realtimeSinceStartupAsDouble - lastArrivalWall
-                              > Math.Max(1.5, 2 * (rate > 0 && frameSim > 0 ? frameSim / rate : 1));
             // SCARLET demo: the speed the app set the simulation to (PLAYBACK_RATE),
             // in Vizard's own short format ("100x") so it fits the readout; "LIVE"
             // until the app has said.
-            return streamIdle ? "LIVE (paused)" : appRate > 0 ? FormatRate(appRate) : "LIVE";
+            return StreamIdle() ? "LIVE (paused)" : appRate > 0 ? FormatRate(appRate) : "LIVE";
         }
         double behind = Math.Max(0, lastLatestSim - displaySim);
         TimeSpan span = TimeSpan.FromSeconds(Math.Round(behind));
         string ago = span.TotalHours >= 1 ? span.ToString(@"h\:mm\:ss") : span.ToString(@"m\:ss");
         return $"-{ago}  {FormatRate(replayRate)}";
+    }
+
+    /// <summary>
+    /// SCARLET demo: whether the drawn moment advances at 1x (a sim second per wall
+    /// second), for Vizard's REAL TIME label. Live: the app's set speed, or the
+    /// measured stream rate until the app has said; not while the stream has
+    /// stopped. Replay or scrubbing: the replay speed (the set speed times
+    /// Vizard's speed buttons).
+    /// </summary>
+    public static bool IsRealTime(double viewerMultiplier)
+    {
+        if (MessageList.PlaybackPaused)
+        {
+            return false;
+        }
+        if (MessageList.FollowLive)
+        {
+            if (StreamIdle())
+            {
+                return false;
+            }
+            return appRate > 0 ? IsOneX(appRate) : rate > 0 && IsOneX(rate);
+        }
+        double setRate = appRate > 0 ? appRate : rate;
+        return setRate > 0 && IsOneX(setRate * viewerMultiplier);
+    }
+
+    // Within 10% of 1x: the measured stream rate wanders a little.
+    private static bool IsOneX(double speed)
+    {
+        return Math.Abs(speed - 1) < 0.1;
+    }
+
+    // No new frame for a while: the simulation has paused or finished.
+    private static bool StreamIdle()
+    {
+        return lastLatest >= 0 && Time.realtimeSinceStartupAsDouble - lastArrivalWall
+               > Math.Max(1.5, 2 * (rate > 0 && frameSim > 0 ? frameSim / rate : 1));
     }
 
     /// <summary>Forget the run.</summary>

@@ -430,6 +430,13 @@ public class UserGUISettings : MonoBehaviour
 		VizardGUISettings.ShowCameraLabels = (mySettings.ShowCameraLabels ==1);
 		VizardGUISettings.ShowLocationLabels = (mySettings.ShowLocationLabels != -1);
 		VizardGUISettings.ShowLightLabels = (mySettings.ShowLightLabels ==1);
+		// Scarlet fork: as ToggleLabels does when a label group is switched from the menu. Without it,
+		// labels switched on from these settings never ran SpacecraftController's visibility check, so a
+		// spacecraft's label showed through the Earth.
+		VizardGUISettings.SomeSpacecraftLabelsAreOn = VizardGUISettings.ShowSpacecraftLabels || VizardGUISettings.ShowCameraLabels
+			|| VizardGUISettings.ShowCSLabels || VizardGUISettings.ShowThrusterLabels || VizardGUISettings.ShowRWLabels
+			|| VizardGUISettings.ShowCSSLabels || VizardGUISettings.ShowGenericSensorLabels
+			|| VizardGUISettings.ShowTransceiverLabels || VizardGUISettings.ShowLightLabels || VizardGUISettings.ShowMSMLabels;
 	}
 
 	private static void ApplyThrusterDefaultSetting(VizMessage.Types.VizSettingsPb mySettings)

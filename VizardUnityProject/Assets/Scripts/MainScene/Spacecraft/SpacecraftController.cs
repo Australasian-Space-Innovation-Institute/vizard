@@ -57,6 +57,7 @@ public class SpacecraftController : MonoBehaviour {
     public List<Vector3> hillFrameAxes = new List<Vector3>();
 
     private GameObject nameLabel;
+    private string appliedLabel;    // Scarlet fork: the message's label last applied (ApplyMessageLabel)
     private List<GameObject> allMyLabels = new List<GameObject>();
     private Dictionary<string, GameObject> HUDcontainers = new Dictionary<string, GameObject>();
 
@@ -211,6 +212,7 @@ public class SpacecraftController : MonoBehaviour {
 
             if (!inNoDisplayMode)
             {
+                ApplyMessageLabel();
                 if (isEffector)
                 {
                     UpdateEffector();
@@ -681,6 +683,24 @@ public class SpacecraftController : MonoBehaviour {
         allMyLabels.Add(z);
     }
 	
+    /// <summary>
+    /// Scarlet fork: the spacecraft message's label (field 100, sent by the Scarlet Alpha Basilisk fork,
+    /// VizSpacecraftData.label): its text instead of the spacecraft's name, "NOLABEL" for no label, ""
+    /// for the name. Read every message, so a simulation can show or hide one spacecraft's label as it
+    /// goes; the label menu and the Earth hiding it still apply.
+    /// </summary>
+    private void ApplyMessageLabel()
+    {
+        if (nameLabel == null || MessageList.CurrentMessage == null) return;
+        var crafts = MessageList.CurrentMessage.Spacecraft;
+        if (spacecraftIndex < 0 || spacecraftIndex >= crafts.Count) return;
+        string wanted = crafts[spacecraftIndex].Label ?? "";
+        if (wanted == appliedLabel) return;
+        appliedLabel = wanted;
+        nameLabel.GetComponent<TextMeshProUGUI>().text =
+            wanted == "NOLABEL" ? "" : (wanted.Length > 0 ? wanted : spacecraftName);
+    }
+
     private void UpdateLabelVisibility(){
         foreach(GameObject label in allMyLabels){
             label.GetComponent<TextMeshProUGUI>().enabled = isVisible;

@@ -307,9 +307,17 @@ public class FullLocationMethods : MonoBehaviour
                     else
                     {
                         // Must be a spacecraft default antenna
-                        Vector3 antennaOffset = antBody.GetComponent<SpacecraftController>().antennaCollider
-                            .transform.localPosition;
-                        int antBodyIndex = antBody.GetComponent<SpacecraftController>().spacecraftIndex;
+                        SpacecraftController antSpacecraft = antBody.GetComponent<SpacecraftController>();
+                        if (antSpacecraft == null || antSpacecraft.antennaCollider == null)
+                        {
+                            // Scarlet: neither a spacecraft nor an active location, e.g. a location hidden
+                            // mid-run (isHidden deactivates it, and a deactivated collider sends no
+                            // OnTriggerExit, so it stays in antennaInView). GetComponentInChildren above
+                            // skips inactive children, so it lands here: skip it.
+                            continue;
+                        }
+                        Vector3 antennaOffset = antSpacecraft.antennaCollider.transform.localPosition;
+                        int antBodyIndex = antSpacecraft.spacecraftIndex;
                         double[] parentRawPosition =
                             SpacecraftStateUtilities
                                 .GetAbsSpacecraftPositionUnityCS(antBodyIndex); //This is in Unity CS
