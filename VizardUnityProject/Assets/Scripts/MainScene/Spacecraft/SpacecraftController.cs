@@ -1054,6 +1054,9 @@ public class SpacecraftController : MonoBehaviour {
             if(!r.transform.gameObject.CompareTag("ReflectiveSolarPanel")){
                 Material[] materials = r.materials;
                 foreach(Material myMaterial in materials){	
+                    // Scarlet Alpha demo: the SAR models' solar arrays share a mesh with the rest of the
+                    // model, so they are told apart by material, and left unlit like the optical's panels.
+                    if (SpacecraftStateUtilities.IsReflectiveSolarPanelMaterial(myMaterial)) continue;
                     if (value < .001f){
                         myMaterial.DisableKeyword("_EMISSION");
                         myMaterial.globalIlluminationFlags = MaterialGlobalIlluminationFlags.EmissiveIsBlack;
@@ -1096,6 +1099,13 @@ public class SpacecraftController : MonoBehaviour {
             //Model is in resource folder
             GameObject newModel =
                 Instantiate(Resources.Load(modelInfo[0]) as GameObject);
+            // Scarlet Alpha demo: the SAR models are imported OBJs, on the Default layer, which the sun
+            // does not light (nor cast shadows for): on the Spacecraft layer like the built-in prefabs
+            // and the remote models, so they are lit and shadowed as the optical satellites are.
+            if (SpacecraftStateUtilities.ImportedSpacecraftModels.Contains(keyToTry))
+            {
+                ChangeLayerOfAllChildren(newModel.transform, 11);
+            }
             ReplaceSpacecraftModelAndUpdate(newModel);
         }else
         {

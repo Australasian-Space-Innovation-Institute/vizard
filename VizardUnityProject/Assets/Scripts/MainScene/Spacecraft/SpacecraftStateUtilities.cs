@@ -61,6 +61,22 @@ public static class SpacecraftStateUtilities{
         {"sentinel1sar", new[] {"Models/Sentinel1SAR/sentinel1_sar", "R"}},
         {"iceye", new[] {"Models/ICEYE/ICEYE_vizard", "R"}}  // ICEYE.obj in metres, centred, on the body axes
     };
+    // Scarlet Alpha demo: the SpacecraftModels that are imported OBJs rather than Vizard prefabs (put on
+    // the Spacecraft layer when loaded), and their solar-array materials (no shadow-brightening emission,
+    // as the built-in models' ReflectiveSolarPanel-tagged panels).
+    public static readonly HashSet<string> ImportedSpacecraftModels = new HashSet<string> {"sentinel1sar", "iceye"};
+    private static readonly string[] ReflectiveSolarPanelMaterials =
+    {
+        "iceye_solar_cells", "iceye_solar_back",
+        "Rsat-Solarpanels1", "Rsat-Solarpanels2", "Rsat-SolarpanelsBack"
+    };
+    public static bool IsReflectiveSolarPanelMaterial(Material material)
+    {
+        if (material == null) return false;
+        string name = material.name.Replace(" (Instance)", "");
+        return System.Array.IndexOf(ReflectiveSolarPanelMaterials, name) >= 0;
+    }
+
     public static GameObject GetSpacecraftObject(string spacecraftName){
         foreach(GameObject sc in SpacecraftList){
             if (sc.name == spacecraftName){
