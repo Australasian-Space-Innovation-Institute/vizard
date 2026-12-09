@@ -30,6 +30,9 @@
    planet local scale (Vizard keeps following that spacecraft), and the
    camera is put above it, radially out from Earth, far enough to fit every
    spacecraft. Done over a few frames so each Vizard transition completes.
+ - "SHADOWS on|off" (off at start; Travis, 2026-12-09: "remove the shadows via toggle ... default
+   off"): off, the lights cast no shadows and every spacecraft's shadowed side is lit by its own
+   colour (Vizard's spacecraft shadow brightness, SHADOWLESS_BRIGHTNESS); on, both as they were.
  - "CLOUDS on|off" (on at start): a cloud layer over Earth. The open-source
    Vizard has no HD Earth (its clouds), so this is the demo's own: a shell
    just above Earth's model (its mesh, so the map lines up) drawn with
@@ -55,6 +58,13 @@ public class ScarletPresentation : MonoBehaviour
     private static bool modelsChosen;              // false: Vizard's own sprite rule ("MODELS auto")
     private static string drawnReported;           // the last "models_drawn" reported
     private static float nextDrawnCheck;
+    private static volatile int shadowsRequest = -1; // "SHADOWS on|off" from the socket thread: 1, 0; -1 none
+    private static bool shadowsOn;                   // main thread; off at start
+    private static bool shadowsApplied;              // the state above put on the scene at least once
+    private static float nextShadowCheck;
+    private static float shadowBrightnessOn = -1f;   // Vizard's spacecraft shadow brightness with shadows on
+    private const float SHADOWLESS_BRIGHTNESS = 0.6f; // ... and with them off (0..1: 1 the dark side as bright as the lit)
+    private static readonly Dictionary<int, LightShadows> lightShadows = new Dictionary<int, LightShadows>();
     private static volatile int cloudsRequest = -1; // "CLOUDS on|off" from the socket thread: 1, 0; -1 none
     private static bool cloudsOn = true;            // main thread
     private static float nextCloudCheck;
@@ -312,6 +322,73 @@ public class ScarletPresentation : MonoBehaviour
         return false;
     }
 
+    /// <summary>"SHADOWS on|off" from the socket thread. False: neither.</summary>
+    public static bool SetShadowsFromRequest(string request)
+    {
+        int start = request.IndexOf("SHADOWS", StringComparison.Ordinal);
+        string state = start < 0 ? "" : request.Substring(start + 7).Trim().ToLowerInvariant();
+        if (state == "on" || state == "1" || state == "true")
+        {
+            shadowsRequest = 1;
+            return true;
+        }
+        if (state == "off" || state == "0" || state == "false")
+        {
+            shadowsRequest = 0;
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>Keep the shadows as asked (a few times a second: lights and spacecraft come and go).</summary>
+    private static void UpdateShadows()
+    {
+        int request = shadowsRequest;
+        bool changed = !shadowsApplied;
+        if (request >= 0)
+        {
+            shadowsRequest = -1;
+            changed |= shadowsOn != (request == 1);
+            shadowsOn = request == 1;
+            VizardCommandLog.Log("shadows", "state=" + (shadowsOn ? "on" : "off"));
+        }
+        if (changed)
+        {
+            shadowsApplied = true;
+            if (shadowsOn)
+            {
+                if (shadowBrightnessOn >= 0f)
+                {
+                    PersistentUserSettings.SetSpacecraftShaderEmissive(shadowBrightnessOn, false);
+                }
+            }
+            else
+            {
+                shadowBrightnessOn = (float) PersistentUserSettings.persistentSettingsFromLastSave.SpacecraftShadowBrightness;
+                PersistentUserSettings.SetSpacecraftShaderEmissive(SHADOWLESS_BRIGHTNESS, false);
+            }
+            nextShadowCheck = 0f;
+        }
+        if (Time.unscaledTime < nextShadowCheck)
+        {
+            return;
+        }
+        nextShadowCheck = Time.unscaledTime + 0.25f;
+        foreach (Light light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+        {
+            int id = light.GetInstanceID();
+            if (!lightShadows.ContainsKey(id))
+            {
+                lightShadows[id] = light.shadows;
+            }
+            LightShadows wanted = shadowsOn ? lightShadows[id] : LightShadows.None;
+            if (light.shadows != wanted)
+            {
+                light.shadows = wanted;
+            }
+        }
+    }
+
     /// <summary>Earth's current model, or null (no Earth in this scene yet).</summary>
     private static GameObject EarthModel()
     {
@@ -421,6 +498,7 @@ public class ScarletPresentation : MonoBehaviour
     public static void Poll()
     {
         UpdateClouds();
+        UpdateShadows();
         string modelRequest = pendingModels;
         if (modelRequest != null)
         {

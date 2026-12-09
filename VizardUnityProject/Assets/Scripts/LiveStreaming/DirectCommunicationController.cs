@@ -432,6 +432,10 @@ public class DirectCommunicationController : MonoBehaviour
         {
             requestString = "MODELS";
         }
+        else if (requestString.Contains("SHADOWS"))
+        {
+            requestString = "SHADOWS";
+        }
         else if (requestString.Contains("CLOUDS"))
         {
             requestString = "CLOUDS";
@@ -492,6 +496,10 @@ public class DirectCommunicationController : MonoBehaviour
                 //The demo app's choice of model or sprite per spacecraft (ScarletPresentation)
                 ScarletPresentation.SetModelsFromRequest(requestText);
                 response.Append("OK");
+                break;
+            case "SHADOWS":
+                //The demo app's shadows, on or off (ScarletPresentation)
+                response.Append(ScarletPresentation.SetShadowsFromRequest(requestText) ? "OK" : "ERROR");
                 break;
             case "CLOUDS":
                 //The demo app's cloud layer over Earth, on or off (ScarletPresentation)
