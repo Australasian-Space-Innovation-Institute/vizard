@@ -70,6 +70,17 @@ public class DrawLocationMarker : MonoBehaviour
     private GameObject stationIcon;
     private Material stationIconMaterial;
     private const float StationIconScale = 4f;     // the icon's size, in capsule sizes
+
+    // SCARLET demo: a location whose name starts with PulsePrefix (the demo app's
+    // detected dark vessels, "pulse::<id>") throbs: its colour runs from dim to the
+    // colour it was sent in and back every PulsePeriod seconds of real time, on
+    // every rendered frame, so it keeps pulsing while the simulation is paused and
+    // no messages come. Its label shows the name without the prefix.
+    public const string PulsePrefix = "pulse::";
+    private const float PulsePeriod = 1.5f;        // [s] of real time
+    private const float PulseDim = 0.3f;           // the colour's brightness at the dimmest
+    private bool pulsing;
+    private Color pulseColor = Color.red;          // the colour last sent; the brightest
     private readonly int layerMask = ((1 << 7) | (1 << 9) | (1 << 11) | (1 << 14)); //7=UnlitSC, 9=TrueBodySizeColliders, 11 = Spacecraft, 14 = Antenna (using this instead of LabelMarkers to get double work out of collider)
     
     
@@ -84,6 +95,7 @@ public class DrawLocationMarker : MonoBehaviour
         myMarker = transform.GetChild(0).gameObject;
         cameraToUse = MainCameraUtilities.MainCamera;
         this.name = myMsg.StationName;
+        pulsing = name.StartsWith(PulsePrefix, StringComparison.Ordinal);
         myMarker.name = name + "MarkerSphere";
         if (myMsg.MarkerScale <= 0)
         {
@@ -98,7 +110,7 @@ public class DrawLocationMarker : MonoBehaviour
         if (parentFound)
         {
             myLabel = LabelMaker.CreateLabel(name, "Label", myMarker, new Vector2(10, 0), "Locations", 0);
-            myLabel.GetComponent<TextMeshProUGUI>().text = name; //Set label to display station name by default
+            myLabel.GetComponent<TextMeshProUGUI>().text = pulsing ? name.Substring(PulsePrefix.Length) : name; //Set label to display station name by default
             SetLabelText(myMsg);
             myLabel.SetActive(LabelShown); // SCARLET demo: was ShowLocationLabels, set before the label was read
             if (isFullLocation)
@@ -269,6 +281,12 @@ public class DrawLocationMarker : MonoBehaviour
         {
             Color newColor = new Color(myMsg.Color[0] / 255f, myMsg.Color[1] / 255f,
                 myMsg.Color[2] / 255f, 1f);
+            if (myMsg.Color.Count > 3)
+            {
+                newColor.a = myMsg.Color[3] / 255f;
+            }
+            pulseColor = newColor;                      // SCARLET demo: the pulse's brightest (Update)
+            newColor.a = 1f;
             if (isFullLocation)
             {
                 if (myMsg.Color.Count > 3)
@@ -377,6 +395,24 @@ public class DrawLocationMarker : MonoBehaviour
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         renderer.receiveShadows = false;
         return icon;
+    }
+
+    void Update()
+    {
+        // SCARLET demo: a pulsing location's colour, every rendered frame (PulsePrefix).
+        if (!pulsing || myMarker == null || !myMarker.activeInHierarchy)
+        {
+            return;
+        }
+        float wave = 0.5f * (1f - Mathf.Cos(2f * Mathf.PI * Time.unscaledTime / PulsePeriod));   // 0..1
+        float level = Mathf.Lerp(PulseDim, 1f, wave);
+        Color shade = new Color(pulseColor.r * level, pulseColor.g * level, pulseColor.b * level, 1f);
+        myMarker.GetComponent<MeshRenderer>().material.color = shade;
+        if (isFullLocation && fullLocationMethods != null)
+        {
+            shade.a = pulseColor.a;
+            fullLocationMethods.SetColor(shade);
+        }
     }
 
     void LateUpdate()
