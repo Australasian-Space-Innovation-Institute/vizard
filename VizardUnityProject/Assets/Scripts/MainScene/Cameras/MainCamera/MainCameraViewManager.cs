@@ -264,7 +264,9 @@ public class MainCameraViewManager : MonoBehaviour
     {
         float camDistToTarget = cameraRigTransform.position.magnitude;
         bool setReflectionProbeAndSecondaryCameraClippingPlanes = false;
-        float minClippingPlane = CelestialBodyStateUtilities.ViewIsSpacecraftLocal ? 0.1f : 10f;
+        // SCARLET demo: the near clipping plane may come down to 0.001 in every view (was 0.1 in
+        // spacecraft local view, 10 in planet local), so close-ups of the models are not cut away.
+        float minClippingPlane = 0.001f;
         //If zooming in, reduce clipping planes to keep camera target within frustum
         if (zoomIn)
         {

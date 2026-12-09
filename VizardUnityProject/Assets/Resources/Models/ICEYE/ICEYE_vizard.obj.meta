@@ -3,7 +3,37 @@ guid: 60c4e89f609ff6215b2af488a4c0c706
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iceye_bus_mli
+    second: {fileID: 2100000, guid: e9d8eebcb102486cb09bc3ad7b3c6dc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iceye_sar_back
+    second: {fileID: 2100000, guid: 58faa3323ee44f0cb01cad8200311c2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iceye_sar_edge
+    second: {fileID: 2100000, guid: 2e1b9f9dac6848ec85749b46097614cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iceye_solar_edge
+    second: {fileID: 2100000, guid: b300cf767f0046ac95e96185ab97d47c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iceye_solar_cells
+    second: {fileID: 2100000, guid: dde449b96aa845e3af309e646e455806, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iceye_solar_back
+    second: {fileID: 2100000, guid: c36793d5c88946aab67da4276a212158, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

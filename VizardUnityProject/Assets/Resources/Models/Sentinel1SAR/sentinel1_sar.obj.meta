@@ -3,7 +3,42 @@ guid: 5f55978a0441c6f27aafffb5aa92ec56
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rsat-MainBody-x
+    second: {fileID: 2100000, guid: 5d7475dd5be6452185ae217791abface, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rsat-MainBody-y
+    second: {fileID: 2100000, guid: 36fa85c0dd43492ea7eac9bbc9d06f03, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rsat-MainBody-z
+    second: {fileID: 2100000, guid: 522f5a7a943a469a9597b8e7d452f3e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rsat-AntennaTop
+    second: {fileID: 2100000, guid: a6d7700277b94fc4aa0136d11b4a4f5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rsat-Solarpanels1
+    second: {fileID: 2100000, guid: 9c4086b84ab046dfbfab46d6d6f66e8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rsat-Solarpanels2
+    second: {fileID: 2100000, guid: feb7822b8a374d3e838ee1b0486c0fb1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rsat-SolarpanelsBack
+    second: {fileID: 2100000, guid: f9bd5f2e4c3a45989b14da16b02e99e1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
